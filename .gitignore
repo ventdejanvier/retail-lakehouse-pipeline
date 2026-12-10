@@ -3,6 +3,8 @@
 secret.txt
 *.pem
 *.key
+.local/
+docker/ssh/**/id_*
 
 # Python 
 __pycache__/

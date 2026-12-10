@@ -45,7 +45,18 @@ retail-data-lakehouse-pipeline/
 
 2.  **Cấu hình môi trường:** Tạo file `.env` và điền thông tin Azure Credentials theo mẫu `.env.example`.
 
-3. Sử dụng hệ thống Cloud chung
+3. **Tạo SSH key cục bộ cho cụm Hadoop:** Không dùng hoặc commit khóa SSH từ repository. Tạo một keypair mới cho mỗi bản clone:
+
+   ```bash
+   mkdir -p .local/ssh
+   ssh-keygen -t rsa -b 3072 -N "" -f .local/ssh/id_rsa
+   cp docker/ssh/master/known_hosts .local/ssh/known_hosts
+   cp .local/ssh/id_rsa.pub .local/ssh/authorized_keys
+   ```
+
+   Thư mục `.local/` đã được Git ignore. Không đưa private key vào commit, issue hoặc log.
+
+4. Sử dụng hệ thống Cloud chung
 
 *   Dự án sử dụng chung một tài khoản Microsoft Fabric để tối ưu hóa tài nguyên và chi phí.
 *   **Thành viên:** Đăng nhập theo thông tin tài khoản nhóm cung cấp tại [Microsoft Fabric](https://app.fabric.microsoft.com/).

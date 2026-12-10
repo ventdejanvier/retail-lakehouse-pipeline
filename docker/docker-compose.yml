@@ -21,7 +21,7 @@ services:
       - ../audit:/opt/hadoop/audit # Giữ nguyên các tầng data bạn đã cấu hình
       - ./config:/opt/hadoop/etc/hadoop
       - ./hadoop_data/namenode:/opt/hadoop/data/nameNode
-      - ./ssh/master:/home/hadoop/.ssh # Đã khớp với user hadoop
+      - ../.local/ssh:/home/hadoop/.ssh
     env_file:
       - ../.env
     networks:
@@ -40,7 +40,7 @@ services:
       - ../silver:/opt/hadoop/silver
       - ./config:/opt/hadoop/etc/hadoop
       - ./hadoop_data/datanode:/opt/hadoop/data/dataNode
-      - ./ssh/slave1:/home/hadoop/.ssh
+      - ../.local/ssh:/home/hadoop/.ssh
     env_file:
       - ../.env
     networks:
